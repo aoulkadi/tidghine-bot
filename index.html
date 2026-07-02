@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تيدغين — Tidghine</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Tajawal:wght@300;400;500;700&display=swap');
+
+  :root{
+    --limestone:#FFFFFF;
+    --paper:#FAFAFA;
+    --ink:#211D1A;
+    --ink-soft:#4A443C;
+    --cedar-dark:#26332A;
+    --cedar:#3C4F3B;
+    --cedar-light:#6C8067;
+    --clay:#A63B2A;
+    --clay-deep:#832C1F;
+    --ochre:#C08B2E;
+    --line:#CBC0A6;
+    --line-dark:#40503E;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--limestone);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Cairo', sans-serif;
+    font-weight:900;
+    color:var(--ink);
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- utility: amazigh diamond motif ---------- */
+  .motif{
+    display:inline-flex;
+    gap:6px;
+    align-items:center;
+  }
+  .motif span{
+    width:8px; height:8px;
+    background:var(--clay);
+    transform:rotate(45deg);
+    display:inline-block;
+  }
+  .motif span:nth-child(2){background:var(--ochre);}
+  .motif span:nth-child(3){background:var(--cedar);}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;
+    top:0; right:0; left:0;
+    z-index:100;
+    padding:22px 0;
+    transition:padding .35s ease, background .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    padding:12px 0;
+    background:rgba(237,230,214,0.92);
+    backdrop-filter:blur(8px);
+    box-shadow:0 1px 0 var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:'Cairo', sans-serif;
+    font-weight:900;
+    font-size:1.5rem;
+    letter-spacing:1px;
+  }
+  .logo b{color:var(--clay);}
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:.95rem;
+    font-weight:500;
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    right:0; left:0; bottom:-2px;
+    height:2px;
+    background:var(--clay);
+    transform:scaleX(0);
+    transform-origin:right;
+    transition:transform .3s ease;
+  }
+  .nav-links a:hover::after, .nav-links a:focus-visible::after{transform:scaleX(1);}
+  .nav-cta{
+    background:var(--cedar-dark);
+    color:var(--paper);
+    padding:10px 22px;
+    border-radius:2px;
+    font-weight:700;
+    font-size:.9rem;
+    border:1px solid var(--cedar-dark);
+    transition:background .25s, color .25s;
+  }
+  .nav-cta:hover{background:transparent; color:var(--cedar-dark);}
+  .nav-toggle{display:none;}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--clay);
+    outline-offset:3px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:120px;
+    overflow:hidden;
+  }
+  .hero-topo{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:.55;
+  }
+  .hero-topo path{
+    fill:none;
+    stroke:var(--cedar-light);
+    stroke-width:1.1;
+    stroke-dasharray:2400;
+    stroke-dashoffset:2400;
+    animation:draw 3.2s ease forwards;
+  }
+  .hero-topo path:nth-child(2){animation-delay:.15s; stroke:var(--line-dark); opacity:.7;}
+  .hero-topo path:nth-child(3){animation-delay:.3s;}
+  .hero-topo path:nth-child(4){animation-delay:.45s; opacity:.5;}
+  .hero-topo .peak{
+    stroke:var(--clay);
+    stroke-width:1.6;
+    opacity:.9;
+  }
+  @keyframes draw{ to{stroke-dashoffset:0;} }
+
+  .hero-inner{
+    position:relative;
+    z-index:1;
+  }
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:.85rem;
+    letter-spacing:1px;
+    color:var(--clay-deep);
+    margin-bottom:22px;
+  }
+  .eyebrow .line{
+    width:48px; height:1px;
+    background:var(--clay-deep);
+  }
+  .hero h1{
+    font-size:clamp(3.2rem, 9vw, 7.5rem);
+    line-height:.95;
+    margin-bottom:20px;
+  }
+  .hero p.lead{
+    max-width:560px;
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    margin-bottom:36px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .btn-primary{
+    background:var(--clay);
+    color:var(--paper);
+    padding:15px 34px;
+    font-weight:700;
+    border:1px solid var(--clay);
+    border-radius:2px;
+    transition:background .25s, color .25s, transform .25s;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--clay-deep); border-color:var(--clay-deep); transform:translateY(-2px);}
+  .btn-ghost{
+    padding:15px 8px;
+    font-weight:700;
+    border-bottom:2px solid var(--ink);
+    transition:border-color .25s, color .25s;
+  }
+  .btn-ghost:hover{border-color:var(--clay);}
+
+  .hero-stats{
+    position:absolute;
+    left:32px;
+    bottom:44px;
+    z-index:1;
+    display:flex;
+    gap:40px;
+    font-family:'Cairo', sans-serif;
+  }
+  .hero-stats div{text-align:center;}
+  .hero-stats b{display:block; font-size:1.6rem; font-weight:800; color:var(--cedar-dark);}
+  .hero-stats span{font-size:.72rem; color:var(--ink-soft); font-weight:600;}
+
+  @media (max-width:760px){
+    .hero-stats{display:none;}
+  }
+
+  /* ---------- section shared ---------- */
+  section{
+    padding:120px 0;
+    position:relative;
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:64px;
+  }
+  .kicker{
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:.85rem;
+    color:var(--clay);
+    letter-spacing:1px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:16px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 3rem);
+    margin-bottom:18px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    font-size:1.05rem;
+  }
+
+  /* ---------- story ---------- */
+  .story{
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .story-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+  }
+  .story-text p{
+    color:var(--ink-soft);
+    margin-bottom:20px;
+    font-size:1.02rem;
+  }
+  .story-facts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    margin-top:36px;
+  }
+  .fact{
+    border-right:2px solid var(--clay);
+    padding-right:16px;
+  }
+  .fact b{
+    display:block;
+    font-family:'Cairo', sans-serif;
+    font-size:1.4rem;
+    font-weight:800;
+    color:var(--cedar-dark);
+  }
+  .fact span{font-size:.85rem; color:var(--ink-soft);}
+
+  .story-visual{position:relative;}
+  .story-visual svg{width:100%; height:auto;}
+
+  @media (max-width:900px){
+    .story-grid{grid-template-columns:1fr; gap:48px;}
+    .story-visual{order:-1;}
+  }
+
+  /* ---------- collection ---------- */
+  .collection-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .product{
+    background:var(--limestone);
+    padding:28px 22px 26px;
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .product.in-view{opacity:1; transform:translateY(0);}
+  .product-visual{
+    aspect-ratio:3/4;
+    background:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+    border:1px solid var(--line);
+  }
+  .product-visual svg{width:62%;}
+  .product h3{
+    font-size:1.05rem;
+    font-weight:800;
+    margin-bottom:6px;
+  }
+  .product .desc{
+    font-size:.85rem;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+    min-height:42px;
+  }
+  .product .price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--line);
+    padding-top:14px;
+  }
+  .price{
+    font-family:'Cairo', sans-serif;
+    font-weight:800;
+    color:var(--clay-deep);
+  }
+  .add-link{
+    font-size:.8rem;
+    font-weight:700;
+    border-bottom:1px solid var(--ink);
+    transition:border-color .2s, color .2s;
+  }
+  .add-link:hover{color:var(--clay); border-color:var(--clay);}
+
+  @media (max-width:900px){
+    .collection-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:520px){
+    .collection-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- craft ---------- */
+  .craft{
+    background:var(--cedar-dark);
+    color:var(--paper);
+  }
+  .craft .kicker{color:var(--ochre);}
+  .craft .section-head h2{color:var(--paper);}
+  .craft .section-head p{color:#C9CDBF;}
+
+  .symbols{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:rgba(255,255,255,0.14);
+  }
+  .symbol{
+    background:var(--cedar-dark);
+    padding:36px 28px;
+  }
+  .symbol svg{width:44px; height:44px; margin-bottom:20px;}
+  .symbol h3{
+    color:var(--paper);
+    font-size:1.05rem;
+    margin-bottom:10px;
+  }
+  .symbol p{
+    color:#B9BEAB;
+    font-size:.9rem;
+  }
+
+  @media (max-width:760px){
+    .symbols{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CTA / newsletter ---------- */
+  .cta{
+    background:var(--limestone);
+    text-align:center;
+  }
+  .cta-box{
+    max-width:600px;
+    margin:0 auto;
+  }
+  .cta h2{
+    font-size:clamp(2rem, 5vw, 3rem);
+    margin-bottom:18px;
+  }
+  .cta p{
+    color:var(--ink-soft);
+    margin-bottom:36px;
+  }
+  .cta-form{
+    display:flex;
+    gap:0;
+    border:1px solid var(--ink);
+    max-width:440px;
+    margin:0 auto;
+  }
+  .cta-form input{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:16px 18px;
+    font-family:'Tajawal', sans-serif;
+    font-size:.95rem;
+    color:var(--ink);
+    direction:rtl;
+  }
+  .cta-form input:focus{outline:none;}
+  .cta-form input::placeholder{color:#8A8272;}
+  .cta-form button{
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:0 26px;
+    font-weight:700;
+    font-family:'Tajawal', sans-serif;
+    cursor:pointer;
+    transition:background .25s;
+  }
+  .cta-form button:hover{background:var(--clay);}
+  .form-note{
+    margin-top:14px;
+    font-size:.78rem;
+    color:#8A8272;
+  }
+  .form-success{
+    display:none;
+    margin-top:14px;
+    font-size:.9rem;
+    color:var(--cedar-dark);
+    font-weight:700;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--cedar-dark);
+    color:#B9BEAB;
+    padding:64px 0 32px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:48px;
+    padding-bottom:48px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .footer-grid h4{
+    color:var(--paper);
+    font-family:'Cairo', sans-serif;
+    font-size:.85rem;
+    margin-bottom:18px;
+    letter-spacing:.5px;
+  }
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul li a{font-size:.9rem; transition:color .2s;}
+  .footer-grid ul li a:hover{color:var(--paper);}
+  .footer-brand .logo{color:var(--paper); margin-bottom:14px;}
+  .footer-brand p{font-size:.88rem; max-width:280px; color:#9FA592;}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top:28px;
+    font-size:.8rem;
+    color:#8A9080;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  @media (max-width:760px){
+    .footer-grid{grid-template-columns:1fr; gap:32px;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <div class="logo">تيد<b>غ</b>ين</div>
+    <ul class="nav-links">
+      <li><a href="#story">القصة</a></li>
+      <li><a href="#collection">المجموعة</a></li>
+      <li><a href="#craft">الحرفة</a></li>
+      <li><a href="#join">تواصل</a></li>
+    </ul>
+    <a href="#collection" class="nav-cta">تسوّق الآن</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="hero-topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-50,650 C150,600 300,660 500,600 C700,540 850,580 1050,520 C1150,490 1200,500 1250,480" />
+    <path d="M-50,580 C180,520 320,590 520,510 C720,430 860,500 1080,420 C1180,385 1220,400 1260,380" />
+    <path d="M-50,500 C200,430 340,510 540,410 C740,310 870,400 1090,300 C1180,260 1220,280 1260,260" />
+    <path class="peak" d="M-50,410 C220,320 350,420 560,290 C760,165 880,290 1100,150 C1170,105 1220,140 1260,110" />
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="line"></span> جبل تيدغين · قمة الريف · ٢٤٥٦ متراً</div>
+    <h1>تيدغين</h1>
+    <p class="lead">ملابس مصنوعة من صوف ريفي وصبغ طبيعي، مستوحاة من أعلى قمة في جبال الريف، وموشّاة برموز أمازيغية تحمل معنى قبل أن تحمل شكلاً.</p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn-primary">اكتشف المجموعة</a>
+      <a href="#story" class="btn-ghost">اقرأ القصة</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><b>٢٤٥٦م</b><span>ارتفاع القمة</span></div>
+    <div><b>كتامة</b><span>منطقة النسج</span></div>
+    <div><b>١٠٠٪</b><span>صوف محلي</span></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-text">
+      <div class="section-head" style="margin-bottom:28px;">
+        <div class="kicker"><span class="motif"><span></span><span></span><span></span></span> من أين جاء الاسم</div>
+        <h2>جبل يحمل اسمه على الصدر</h2>
+      </div>
+      <p>تيدغين هي أعلى قمة في سلسلة جبال الريف بشمال المغرب، وتقع بالقرب من كتامة، حيث تكسو غابات الأرز سفوحها وتحيط بها قرى أمازيغية تتوارث النسج والصباغة الطبيعية جيلاً بعد جيل.</p>
+      <p>لم نخترع الاسم لجاذبيته، بل لأنه يختصر فكرة البراند بأكملها: الصمود في التضاريس الصعبة، والدفء وسط البرد، والهوية التي لا تحتاج إلى ترجمة.</p>
+    </div>
+    <div class="story-visual">
+      <svg viewBox="0 0 400 480" aria-hidden="true">
+        <polygon points="200,40 320,300 80,300" fill="none" stroke="#3C4F3B" stroke-width="1.5"/>
+        <polygon points="200,90 285,300 115,300" fill="none" stroke="#A63B2A" stroke-width="1"/>
+        <polygon points="200,140 250,300 150,300" fill="none" stroke="#C08B2E" stroke-width="1"/>
+        <line x1="60" y1="300" x2="340" y2="300" stroke="#211D1A" stroke-width="1"/>
+        <text x="200" y="330" text-anchor="middle" font-family="Cairo" font-size="14" font-weight="800" fill="#211D1A">٢٤٥٦م</text>
+        <text x="200" y="350" text-anchor="middle" font-family="Tajawal" font-size="11" fill="#4A443C">جبل تيدغين</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker"><span class="motif"><span></span><span></span><span></span></span> المجموعة</div>
+      <h2>قطع سُمّيت بأسماء الجبل</h2>
+      <p>كل قطعة تحمل اسم عنصر من عناصر تيدغين، وتفصيلة منسوجة يدوياً على الأطراف.</p>
+    </div>
+  </div>
+  <div class="collection-grid wrap" style="padding:0 32px;" id="collectionGrid">
+    <!-- تُملأ تلقائياً من products.json عبر البوت -->
+    <p style="padding:24px; color:#8A8272; grid-column:1/-1;">جارٍ تحميل المنتجات...</p>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">الحرفة والرمز</div>
+      <h2>كل نقشة تقول شيئاً</h2>
+      <p>الزخارف الأمازيغية على قطعنا ليست زينة عشوائية، بل أبجدية بصرية توارثتها نساء الريف عبر النسيج.</p>
+    </div>
+    <div class="symbols">
+      <div class="symbol">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><polygon points="22,4 40,22 22,40 4,22" fill="none" stroke="#C08B2E" stroke-width="2"/></svg>
+        <h3>المعين — العين الحارسة</h3>
+        <p>رمز الحماية من العين والحسد، يُنسج عادة عند حواف الأكمام وياقة القميص.</p>
+      </div>
+      <div class="symbol">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><polyline points="4,10 14,30 24,10 34,30 40,20" fill="none" stroke="#C08B2E" stroke-width="2" stroke-linejoin="round"/></svg>
+        <h3>الزغزاغ — الماء</h3>
+        <p>خط متعرج يمثل الأنهار المنحدرة من القمة نحو الوديان، يظهر في حواف الأوشحة.</p>
+      </div>
+      <div class="symbol">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><polygon points="22,6 38,38 6,38" fill="none" stroke="#C08B2E" stroke-width="2"/></svg>
+        <h3>المثلث — الجبل</h3>
+        <p>تمثيل مباشر لقمة تيدغين نفسها، ويتكرر كوحدة زخرفية أساسية في كل قطعة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="join">
+  <div class="wrap cta-box">
+    <h2>انضم إلى القائمة</h2>
+    <p>إصدارات محدودة، وقصص من القمة، تصلك قبل أي أحد آخر.</p>
+    <form class="cta-form" id="joinForm">
+      <input type="email" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني">
+      <button type="submit">اشترك</button>
+    </form>
+    <p class="form-note">لا رسائل مزعجة، فقط ما يستحق القراءة.</p>
+    <p class="form-success" id="formSuccess">تم الاشتراك بنجاح. أهلاً بك في تيدغين.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">تيد<b style="color:#A63B2A">غ</b>ين</div>
+        <p>براند ملابس مغربي مستوحى من جبل تيدغين، أعلى قمة في سلسلة الريف، وموروث النسج الأمازيغي.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="#story">القصة</a></li>
+          <li><a href="#collection">المجموعة</a></li>
+          <li><a href="#craft">الحرفة</a></li>
+          <li><a href="#join">تواصل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="#">إنستغرام</a></li>
+          <li><a href="#">تيك توك</a></li>
+          <li><a href="#">hello@tidghine.ma</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© تيدغين ٢٠٢٦ — صُنع في المغرب، بالقرب من كتامة</span>
+      <span>جبل تيدغين · ٢٤٥٦ متراً</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ====== رابط خادم البوت — غيّره بعد نشر البوت على استضافتك ======
+  // مثال بعد النشر: "https://tidghine-bot.up.railway.app/products.json"
+  const PRODUCTS_API = "https://tidghine.up.railway.app/products.json";
+
+  // نسخة احتياطية تُستخدم إذا تعذّر الوصول للبوت (تصفح محلي / بدون اتصال)
+  const FALLBACK_PRODUCTS = [
+    {id:1, name:"سترة الأرز", desc:"سترة صوف ثقيلة بخط أنيق، تحاكي كثافة غابة الأرز المحيطة بالقمة.", price:"940 درهم"},
+    {id:2, name:"قميص الصخر", desc:"قميص قطني خفيف بقصة مستقيمة، بحواف مطرزة بنقشة زخرفية.", price:"420 درهم"},
+    {id:3, name:"وشاح الضباب", desc:"وشاح صوف رقيق يخفف برودة الصباح على القمة، بألوان ترابية.", price:"260 درهم"},
+    {id:4, name:"بنطلون الممر", desc:"بنطلون متين مصمم لمسارات الجبل، بجيوب عملية وقماش مقاوم.", price:"580 درهم"}
+  ];
+
+  function productCardHTML(p){
+    return `
+      <div class="product">
+        <div class="product-visual">
+          <svg viewBox="0 0 120 140" aria-hidden="true">
+            <polygon points="30,20 90,20 90,40 78,46 78,130 42,130 42,46 30,40" fill="none" stroke="#26332A" stroke-width="2.2"/>
+            <line x1="42" y1="115" x2="78" y2="115" stroke="#A63B2A" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="price-row">
+          <span class="price">${p.price}</span>
+          <a href="#join" class="add-link">أضف للقائمة</a>
+        </div>
+      </div>`;
+  }
+
+  function renderProducts(products){
+    const grid = document.getElementById('collectionGrid');
+    if(!products || products.length === 0){
+      grid.innerHTML = '<p style="padding:24px; color:#8A8272; grid-column:1/-1;">لا توجد منتجات حالياً.</p>';
+      return;
+    }
+    grid.innerHTML = products.map(productCardHTML).join('');
+    attachRevealObserver();
+  }
+
+  function attachRevealObserver(){
+    const items = document.querySelectorAll('.product');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if(entry.isIntersecting){
+          setTimeout(() => entry.target.classList.add('in-view'), i * 70);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(el => io.observe(el));
+  }
+
+  // جلب المنتجات من البوت، مع تحديث تلقائي كل 15 ثانية
+  async function loadProducts(){
+    try{
+      const res = await fetch(PRODUCTS_API, { cache: "no-store" });
+      if(!res.ok) throw new Error("bad response");
+      const data = await res.json();
+      renderProducts(data);
+    }catch(err){
+      renderProducts(FALLBACK_PRODUCTS);
+    }
+  }
+
+  loadProducts();
+  setInterval(loadProducts, 15000);
+
+  // shrink header on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // newsletter form (no backend, front-end only)
+  const form = document.getElementById('joinForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
